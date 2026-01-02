@@ -1,0 +1,187 @@
+{
+  "$schema": "../schemas/spa-manifest.schema.json",
+  "id": "user-chat",
+  "name": "User Chat",
+  "version": "1.0.0",
+  "description": "Real-time messaging and AI-powered conversations",
+  "type": "core",
+
+  "federation": {
+    "remoteEntry": "https://user-chat.zyp.app/remoteEntry.js",
+    "moduleName": "user_chat"
+  },
+
+  "entryPoints": {
+    "publicHome": {
+      "exportName": "PublicHome",
+      "sourcePath": "./src/dashboards/PublicHome.tsx",
+      "route": "/core/user-chat/public",
+      "title": "User Chat",
+      "description": "Real-time messaging platform",
+      "enabled": true
+    },
+    "userHome": {
+      "exportName": "UserHome",
+      "sourcePath": "./src/dashboards/UserHome.tsx",
+      "route": "/core/user-chat/user",
+      "title": "My Conversations",
+      "description": "View and manage your chat conversations",
+      "enabled": true
+    },
+    "adminHome": {
+      "exportName": "AdminHome",
+      "sourcePath": "./src/dashboards/AdminHome.tsx",
+      "route": "/core/user-chat/admin",
+      "title": "Chat Administration",
+      "description": "Manage chat platform settings and users",
+      "enabled": true
+    }
+  },
+
+  "routes": [
+    {
+      "path": "/core/user-chat/public",
+      "entryPoint": "publicHome",
+      "role": "public",
+      "label": "Chat Landing"
+    },
+    {
+      "path": "/core/user-chat/user",
+      "entryPoint": "userHome",
+      "role": "user",
+      "label": "Conversations"
+    },
+    {
+      "path": "/core/user-chat/user/conversations",
+      "entryPoint": "userHome",
+      "role": "user",
+      "label": "All Conversations"
+    },
+    {
+      "path": "/core/user-chat/user/conversations/new",
+      "entryPoint": "userHome",
+      "role": "user",
+      "label": "New Conversation"
+    },
+    {
+      "path": "/core/user-chat/user/conversations/:id",
+      "entryPoint": "userHome",
+      "role": "user",
+      "label": "Conversation"
+    },
+    {
+      "path": "/core/user-chat/admin",
+      "entryPoint": "adminHome",
+      "role": "admin",
+      "label": "Admin Dashboard"
+    },
+    {
+      "path": "/core/user-chat/admin/users",
+      "entryPoint": "adminHome",
+      "role": "admin",
+      "label": "User Management"
+    },
+    {
+      "path": "/core/user-chat/admin/users/:id",
+      "entryPoint": "adminHome",
+      "role": "admin",
+      "label": "User Detail"
+    },
+    {
+      "path": "/core/user-chat/admin/reports",
+      "entryPoint": "adminHome",
+      "role": "admin",
+      "label": "Reports"
+    }
+  ],
+
+  "props": {
+    "communityId": {
+      "type": "string",
+      "required": false,
+      "description": "Optional community context (Core SPA)"
+    },
+    "user": {
+      "type": "DashboardUser | null",
+      "required": true,
+      "description": "Authenticated user from shell"
+    },
+    "onNavigate": {
+      "type": "(path: string) => void",
+      "required": true,
+      "description": "Navigation callback to shell"
+    },
+    "theme": {
+      "type": "ThemeMode",
+      "required": true,
+      "description": "Current theme (light/dark/system)"
+    }
+  },
+
+  "capabilities": [
+    {
+      "id": "conversations",
+      "name": "Conversations",
+      "description": "Real-time messaging between users",
+      "features": [
+        {
+          "id": "list",
+          "name": "Conversation List",
+          "route": "/core/user-chat/user/conversations",
+          "role": "user"
+        },
+        {
+          "id": "create",
+          "name": "New Conversation",
+          "route": "/core/user-chat/user/conversations/new",
+          "role": "user"
+        },
+        {
+          "id": "view",
+          "name": "Conversation Detail",
+          "route": "/core/user-chat/user/conversations/:id",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "id": "admin",
+      "name": "Administration",
+      "description": "Chat platform administration",
+      "features": [
+        {
+          "id": "dashboard",
+          "name": "Admin Dashboard",
+          "route": "/core/user-chat/admin",
+          "role": "admin"
+        },
+        {
+          "id": "users",
+          "name": "User Management",
+          "route": "/core/user-chat/admin/users",
+          "role": "admin"
+        },
+        {
+          "id": "reports",
+          "name": "Reports & Analytics",
+          "route": "/core/user-chat/admin/reports",
+          "role": "admin"
+        }
+      ]
+    }
+  ],
+
+  "meta": {
+    "icon": "message-circle",
+    "order": 10,
+    "minRole": "public",
+    "loading": "eager"
+  },
+
+  "sharedDeps": [
+    "react",
+    "react-dom",
+    "react-router-dom",
+    "zustand"
+  ]
+}
